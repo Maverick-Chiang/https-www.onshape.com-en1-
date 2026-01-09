@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onshape - Recently opened</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --onshape-blue: #007bff;
+      --onshape-lightblue: #e9f2ff;
+      --onshape-gray: #6c757d;
+      --onshape-bg: #f8f9fa;
+      --onshape-border: #dee2e6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--onshape-bg);
+      color: #212529;
+      font-size: 14px;
+    }
+
+    /* 頂部導航列 */
+    .top-nav {
+      height: 50px;
+      background: white;
+      border-bottom: 1px solid var(--onshape-border);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 18px;
+      color: var(--onshape-blue);
+      margin-right: 16px;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 400px;
+      display: flex;
+      align-items: center;
+      background: #f1f3f5;
+      border-radius: 4px;
+      padding: 4px 8px;
+    }
+
+    .search-bar input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      outline: none;
+    }
+
+    .nav-items {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-left: auto;
+    }
+
+    .nav-link {
+      color: var(--onshape-gray);
+      text-decoration: none;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #dee2e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .trash-notice {
+      background: #fff3cd;
+      color: #856404;
+      padding: 4px 8px;
+      font-size: 13px;
+      border-radius: 4px;
+    }
+
+    /* 主內容 */
+    .main-content {
+      display: flex;
+      height: calc(100vh - 50px);
+    }
+
+    /* 左側欄位 - 完整還原照片中的項目 */
+    .sidebar {
+      width: 240px;
+      background: white;
+      border-right: 1px solid var(--onshape-border);
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .sidebar-header {
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #343a40;
+    }
+
+    .sidebar-item {
+      padding: 6px 8px;
+      color: var(--onshape-gray);
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .sidebar-item:hover {
+      background: var(--onshape-lightblue);
+    }
+
+    .sidebar-item.active {
+      background: var(--onshape-blue);
+      color: white;
+    }
+
+    .sidebar-subitem {
+      padding-left: 24px;
+      font-size: 13px;
+    }
+
+    /* 主要區域 */
+    .document-area {
+      flex: 1;
+      padding: 24px;
+    }
+
+    .subscription-notice {
+      font-size: 13px;
+      color: var(--onshape-gray);
+      margin-bottom: 16px;
+    }
+
+    .create-btn {
+      background: var(--onshape-blue);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .document-table {
+      background: white;
+      border: 1px solid var(--onshape-border);
+      border-radius: 4px;
+      width: 100%;
+    }
+
+    .table-header {
+      background: #f8f9fa;
+      font-weight: bold;
+      padding: 12px;
+      border-bottom: 1px solid var(--onshape-border);
+      display: flex;
+    }
+
+    .header-cell {
+      flex: 1;
+    }
+
+    .no-documents {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--onshape-blue);
+      background: var(--onshape-lightblue);
+      font-size: 16px;
+    }
+
+    /* 高畫質投石器圖片區域 - 白色底 + 更大顯示 */
+    .model-preview {
+      margin-top: 24px;
+      background: white;
+      border: 1px solid var(--onshape-border);
+      border-radius: 8px;
+      height: 500px; /* 更大高度讓畫質更清楚 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .model-image {
+      max-width: 95%;
+      max-height: 95%;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導航 -->
+  <div class="top-nav">
+    <span class="logo">Onshape</span>
+    <div class="search-bar">
+      <i class="fas fa-search" style="color: #adb5bd; margin-right: 8px;"></i>
+      <input type="text" placeholder="Search in Recently opened.">
+    </div>
+    <div class="nav-items">
+      <span class="trash-notice">2 documents have been moved to the trash. <a href="#" style="color: var(--onshape-blue);">Restore</a><span style="margin-left:4px;">×</span></span>
+      <a class="nav-link" href="#">App Store</a>
+      <a class="nav-link" href="#">Invite friends</a>
+      <a class="nav-link" href="#">Share</a>
+      <button class="create-btn">+</button>
+      <div class="avatar">C</div>
+    </div>
+  </div>
+
+  <!-- 主內容 -->
+  <div class="main-content">
+    <!-- 左側完整欄位 -->
+    <div class="sidebar">
+      <div class="sidebar-item active">
+        <i class="fas fa-clock"></i> Recently opened
+      </div>
+      <div class="sidebar-header">My documents</div>
+      <div class="sidebar-item"><i class="fas fa-folder"></i> My documents</div>
+      <div class="sidebar-item sidebar-subitem">Created by me</div>
+      <div class="sidebar-item sidebar-subitem">Shared with me</div>
+      <div class="sidebar-item"><i class="fas fa-tag"></i> New label...</div>
+      <div class="sidebar-item"><i class="fas fa-globe"></i> Public & Samples</div>
+      <div class="sidebar-item"><i class="fas fa-book"></i> Tutorials & Samples</div>
+      <div class="sidebar-item"><i class="fas fa-trash"></i> Trash</div>
+    </div>
+
+    <!-- 主要區域 -->
+    <div class="document-area">
+      <div class="subscription-notice">
+        Your Free subscription only allows editing of public documents. Try Onshape Professional for 21 days to create, edit and share private documents.
+      </div>
+
+      <button class="create-btn">Create</button>
+
+      <div class="document-table">
+        <div class="table-header">
+          <div class="header-cell">Name</div>
+          <div class="header-cell">Workspace</div>
+          <div class="header-cell">Modified</div>
+          <div class="header-cell">Modified by</div>
+          <div class="header-cell">Owned by</div>
+        </div>
+        <div class="no-documents">
+          No recently opened documents.
+        </div>
+      </div>
+
+      <!-- 高畫質投石器圖片 - 白色底 -->
+      <div class="model-preview">
+        <img 
+          src="https://i.postimg.cc/mRdWS2C5/grok-1767977563137-removebg-preview.png" 
+          alt="投石器立體 高畫質模型" 
+          class="model-image"
+        >
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
